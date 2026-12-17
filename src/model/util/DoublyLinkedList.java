@@ -50,6 +50,15 @@ public class DoublyLinkedList<T> implements Iterable<T> {
     }
 
     /**
+     * Remove all the elements of the list, leaving empty.
+     */
+    public void clear(){
+        this.setHead(null);
+        this.setTail(null);
+        this.setSize(0);
+    }
+    
+    /**
      * Returns {@code head} of the list.
      * 
      * @return head of the list
