@@ -104,6 +104,21 @@ public class DoublyLinkedList<T> implements Iterable<T> {
     }
 
     /**
+     * Returns an {@code Object[]} of a doubly linked list.
+     * 
+     * @return {@code Object[]} of a doubly linked list.
+     */
+    public Object[] toArray() {
+        Object[] vect = new Object[getSize()];
+        Node<T> current = this.getHead();
+        for (int i = 0; i < getSize(); i++) {
+            vect[i] = current.getValue();
+            current = current.getNext();
+        }
+        return vect;
+    }
+
+    /**
      * Returns a {@code string} representation of the contents of the list.
      * 
      * @return string representation of the contents of the list.
