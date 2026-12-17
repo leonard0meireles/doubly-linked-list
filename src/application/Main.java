@@ -15,12 +15,25 @@ public class Main {
         doublyLinkedList.addAtEnd(-2);
         doublyLinkedList.addAtEnd(16);
         // 20 <-> 9 <-> 86 <-> -2 <-> 16 <-> 23
-        doublyLinkedList.addAtEnd(23);
+        //doublyLinkedList.addAtEnd(23);
         System.out.println(Arrays.toString(doublyLinkedList.toArray()));
-        System.out.println("Is the list empty? " + doublyLinkedList.isEmpty());
+        
+        /*System.out.println("Is the list empty? " + doublyLinkedList.isEmpty());
         System.out.println("List size: " + doublyLinkedList.getSize());
         doublyLinkedList.clear();
         System.out.println("\nAfter clear \n" + Arrays.toString(doublyLinkedList.toArray()) + "\nIs the list empty? " + doublyLinkedList.isEmpty());
+        System.out.println("List size: " + doublyLinkedList.getSize());*/
+        
+        // Add at start
+        //23 <-> 20 <-> 9 <-> 86 <-> -2 <-> 16
+        doublyLinkedList.addAtStart(23);
+        System.out.println("\n"+ Arrays.toString(doublyLinkedList.toArray()));
         System.out.println("List size: " + doublyLinkedList.getSize());
+
+        doublyLinkedList.addAtStart(-1000);
+        System.out.println("\n"+ Arrays.toString(doublyLinkedList.toArray()));
+        System.out.println("List size: " + doublyLinkedList.getSize());
+
+
     }
 }

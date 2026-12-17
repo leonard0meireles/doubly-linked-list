@@ -24,7 +24,7 @@ public class DoublyLinkedList<T> implements Iterable<T> {
     /**
      * Adds a new {@code element} at the end of the list.
      * 
-     * @param element at end of the list
+     * @param element to be add at end of the list
      */
     public void addAtEnd(T element) {
         Node<T> node = new Node<T>(element);
@@ -37,6 +37,23 @@ public class DoublyLinkedList<T> implements Iterable<T> {
         node.setPrev(this.getTail());
         this.getTail().setNext(node);
         this.setTail(node);
+        this.setSize(this.size + 1);
+    }
+
+    /**
+     * Adds a new {@code element} at start of the list.
+     * 
+     * @param element to be add at start of the list
+     */
+    public void addAtStart(T element){
+        Node<T> node = new Node<T>(element);
+        if(this.isEmpty()){
+            this.setHead(node);
+            this.setSize(this.size + 1);
+            return;
+        }
+        node.setNext(this.getHead());
+        this.setHead(node);
         this.setSize(this.size + 1);
     }
 
