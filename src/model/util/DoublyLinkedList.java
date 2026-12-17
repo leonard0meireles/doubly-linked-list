@@ -49,10 +49,12 @@ public class DoublyLinkedList<T> implements Iterable<T> {
         Node<T> node = new Node<T>(element);
         if (this.isEmpty()) {
             this.setHead(node);
+            this.setTail(node);
             this.setSize(this.size + 1);
             return;
         }
         node.setNext(this.getHead());
+        this.getHead().setPrev(node);
         this.setHead(node);
         this.setSize(this.size + 1);
     }
@@ -80,7 +82,7 @@ public class DoublyLinkedList<T> implements Iterable<T> {
         current.setNext(node);
         this.setSize(this.size + 1);
     }
-    
+
     /**
      * Returns a element at position of the list by {@code index}. If the index does
      * not exist, returns null.
@@ -216,12 +218,12 @@ public class DoublyLinkedList<T> implements Iterable<T> {
     }
 
     /**
-     * Private class node responsable to handle the data and two references: next
+     * Private class node responsible to handle the data and two references: next
      * node and previous node.
      * 
      * @author Leonardo
      */
-    private static class Node<T> {
+    private class Node<T> {
         private Node<T> prev;
         private T value;
         private Node<T> next;
@@ -291,7 +293,7 @@ public class DoublyLinkedList<T> implements Iterable<T> {
     /**
      * Iterator implementation of {@code DoublyLinkedList} class.
      */
-    private class DoublyLinkedListIterator implements Iterator<T> {
+    private final class DoublyLinkedListIterator implements Iterator<T> {
 
         Node<T> current = head;
 
