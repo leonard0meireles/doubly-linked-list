@@ -24,7 +24,7 @@ public class DoublyLinkedList<T> implements Iterable<T> {
     /**
      * Adds a new {@code element} at the end of the list.
      * 
-     * @param element
+     * @param element at end of the list
      */
     public void addAtEnd(T element) {
         Node<T> node = new Node<T>(element);
@@ -52,7 +52,7 @@ public class DoublyLinkedList<T> implements Iterable<T> {
     /**
      * Returns {@code head} of the list.
      * 
-     * @return head
+     * @return head of the list
      */
     private Node<T> getHead() {
         return head;
@@ -61,7 +61,7 @@ public class DoublyLinkedList<T> implements Iterable<T> {
     /**
      * Returns {@code tail} of the list.
      * 
-     * @return tail
+     * @return tail of the list
      */
     private Node<T> getTail() {
         return tail;
@@ -70,7 +70,7 @@ public class DoublyLinkedList<T> implements Iterable<T> {
     /**
      * Returns {@code size} of the list.
      * 
-     * @return size
+     * @return size of the list
      */
     public int getSize() {
         return size;
@@ -79,7 +79,7 @@ public class DoublyLinkedList<T> implements Iterable<T> {
     /**
      * Set new reference for {@code head} of the list.
      * 
-     * @param head
+     * @param new node reference for head
      */
     private void setHead(Node<T> head) {
         this.head = head;
@@ -88,7 +88,7 @@ public class DoublyLinkedList<T> implements Iterable<T> {
     /**
      * Set new reference fo {@code tail} of the list.
      * 
-     * @param tail
+     * @param new node reference fo tail
      */
     private void setTail(Node<T> tail) {
         this.tail = tail;
@@ -97,7 +97,7 @@ public class DoublyLinkedList<T> implements Iterable<T> {
     /**
      * Set new {@code size} of the list.
      * 
-     * @param size
+     * @param new size of the list
      */
     private void setSize(int size) {
         this.size = size;
@@ -106,7 +106,7 @@ public class DoublyLinkedList<T> implements Iterable<T> {
     /**
      * Returns a {@code string} representation of the contents of the list.
      * 
-     * @return string
+     * @return string representation of the contents of the list.
      */
     @Override
     public String toString() {
@@ -142,7 +142,7 @@ public class DoublyLinkedList<T> implements Iterable<T> {
         /**
          * Returns {@code previous} node reference.
          * 
-         * @return prev
+         * @return prev node reference
          */
         private Node<T> getPrev() {
             return prev;
@@ -151,7 +151,7 @@ public class DoublyLinkedList<T> implements Iterable<T> {
         /**
          * Returns node {@code value}.
          * 
-         * @return value
+         * @return value of the node
          */
         private T getValue() {
             return value;
@@ -160,7 +160,7 @@ public class DoublyLinkedList<T> implements Iterable<T> {
         /**
          * Return {@code next} node reference.
          * 
-         * @return next
+         * @return next node reference
          */
         private Node<T> getNext() {
             return next;
@@ -169,7 +169,7 @@ public class DoublyLinkedList<T> implements Iterable<T> {
         /**
          * Set new reference of {@code previous} node.
          * 
-         * @param prev.
+         * @param new previous reference to node
          */
         private void setPrev(Node<T> prev) {
             this.prev = prev;
@@ -178,7 +178,7 @@ public class DoublyLinkedList<T> implements Iterable<T> {
         /**
          * Set new {@code value} of node.
          * 
-         * @param value
+         * @param new value to node
          */
         public void setValue(T value) {
             this.value = value;
@@ -187,7 +187,7 @@ public class DoublyLinkedList<T> implements Iterable<T> {
         /**
          * Set new reference of {@code next} node.
          * 
-         * @param next
+         * @param new reference for next node
          */
         private void setNext(Node<T> next) {
             this.next = next;
@@ -202,11 +202,23 @@ public class DoublyLinkedList<T> implements Iterable<T> {
 
         Node<T> current = head;
 
+        /**
+         * Returns {@code true} if contains next node, else returns {@code false}.
+         * 
+         * @return {@code true} if contains next node, else returns {@code false}
+         */
         @Override
         public boolean hasNext() {
             return current != null;
         }
 
+        /**
+         * Returns content {@code T} of the Iterator. If does not have next throws
+         * {@code NoSuchElementException}
+         * 
+         * @return content {@code T} of the Iterator
+         * @throws NoSuchElementException if does not have next
+         */
         @Override
         public T next() {
             if (!hasNext()) {
