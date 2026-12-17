@@ -45,9 +45,9 @@ public class DoublyLinkedList<T> implements Iterable<T> {
      * 
      * @param element to be add at start of the list
      */
-    public void addAtStart(T element){
+    public void addAtStart(T element) {
         Node<T> node = new Node<T>(element);
-        if(this.isEmpty()){
+        if (this.isEmpty()) {
             this.setHead(node);
             this.setSize(this.size + 1);
             return;
@@ -55,6 +55,34 @@ public class DoublyLinkedList<T> implements Iterable<T> {
         node.setNext(this.getHead());
         this.setHead(node);
         this.setSize(this.size + 1);
+    }
+
+    /**
+     * Returns a element at position of the list by {@code index}. If the index does
+     * not exist, returns null.
+     * 
+     * @param {@code index} position of the element
+     * @return a element at position of the list, else null
+     */
+    public T get(int index) {
+        Node<T> current = this.getNode(index);
+        if (current != null) {
+            return current.getValue();
+        }
+        return null;
+    }
+
+    private Node<T> getNode(int index) {
+        if (index < 0 || index > this.getSize()) {
+            return null;
+        }
+        Node<T> current = this.getHead();
+        int currentIndex = 0;
+        while (current != null && currentIndex < index) {
+            current = current.getNext();
+            currentIndex++;
+        }
+        return current;
     }
 
     /**
@@ -69,12 +97,12 @@ public class DoublyLinkedList<T> implements Iterable<T> {
     /**
      * Remove all the elements of the list, leaving empty.
      */
-    public void clear(){
+    public void clear() {
         this.setHead(null);
         this.setTail(null);
         this.setSize(0);
     }
-    
+
     /**
      * Returns {@code head} of the list.
      * 
