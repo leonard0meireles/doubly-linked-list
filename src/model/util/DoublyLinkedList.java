@@ -87,8 +87,8 @@ public class DoublyLinkedList<T> implements Iterable<T> {
      * Returns a element at position of the list by {@code index}. If the index does
      * not exist, returns null.
      * 
-     * @param {@code index} position of the element
-     * @return a element at position of the list, else null
+     * @param index position of the element
+     * @return element at position of the list, else null
      */
     public T get(int index) {
         Node<T> current = this.getNode(index);
@@ -159,7 +159,7 @@ public class DoublyLinkedList<T> implements Iterable<T> {
     /**
      * Set new reference for {@code head} of the list.
      * 
-     * @param new node reference for head
+     * @param head the new reference for head
      */
     private void setHead(Node<T> head) {
         this.head = head;
@@ -168,7 +168,7 @@ public class DoublyLinkedList<T> implements Iterable<T> {
     /**
      * Set new reference fo {@code tail} of the list.
      * 
-     * @param new node reference fo tail
+     * @param tail the new reference fo tail
      */
     private void setTail(Node<T> tail) {
         this.tail = tail;
@@ -177,7 +177,7 @@ public class DoublyLinkedList<T> implements Iterable<T> {
     /**
      * Set new {@code size} of the list.
      * 
-     * @param new size of the list
+     * @param size the new size of the list
      */
     private void setSize(int size) {
         this.size = size;
@@ -264,7 +264,7 @@ public class DoublyLinkedList<T> implements Iterable<T> {
         /**
          * Set new reference of {@code previous} node.
          * 
-         * @param new previous reference to node
+         * @param previous the new reference to previous node
          */
         private void setPrev(Node<T> prev) {
             this.prev = prev;
@@ -273,7 +273,7 @@ public class DoublyLinkedList<T> implements Iterable<T> {
         /**
          * Set new {@code value} of node.
          * 
-         * @param new value to node
+         * @param value the new value to node
          */
         public void setValue(T value) {
             this.value = value;
@@ -282,7 +282,7 @@ public class DoublyLinkedList<T> implements Iterable<T> {
         /**
          * Set new reference of {@code next} node.
          * 
-         * @param new reference for next node
+         * @param next the new reference for next node
          */
         private void setNext(Node<T> next) {
             this.next = next;
