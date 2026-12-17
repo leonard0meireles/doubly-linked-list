@@ -15,7 +15,7 @@ public class Main {
         doublyLinkedList.addAtEnd(-2);
         doublyLinkedList.addAtEnd(16);
         // 20 <-> 9 <-> 86 <-> -2 <-> 16 <-> 23
-        doublyLinkedList.addAtEnd(23);
+        //doublyLinkedList.addAtEnd(23);
         System.out.println(Arrays.toString(doublyLinkedList.toArray()));
         
         /*System.out.println("Is the list empty? " + doublyLinkedList.isEmpty());
@@ -34,7 +34,20 @@ public class Main {
         System.out.println("\n"+ Arrays.toString(doublyLinkedList.toArray()));
         System.out.println("List size: " + doublyLinkedList.getSize());*/
 
-        System.out.println(doublyLinkedList.get(0));
+        //System.out.println(doublyLinkedList.get(0));
 
+        // Add at position
+        //20 <-> 9 <-> 23 <-> 86 <-> -2 <-> 16
+        doublyLinkedList.addAtPosition(2, 23);
+        System.out.println(Arrays.toString(doublyLinkedList.toArray()));
+
+        doublyLinkedList.addAtPosition(5, 100);
+        System.out.println(Arrays.toString(doublyLinkedList.toArray()));
+
+        doublyLinkedList.addAtPosition(100, -25);
+        System.out.println(Arrays.toString(doublyLinkedList.toArray()));
+
+        doublyLinkedList.addAtPosition(0, 50);
+        System.out.println(Arrays.toString(doublyLinkedList.toArray()));
     }
 }

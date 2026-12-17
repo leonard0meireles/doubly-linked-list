@@ -58,6 +58,30 @@ public class DoublyLinkedList<T> implements Iterable<T> {
     }
 
     /**
+     * Adds a {@code element} at {@code index} position on the list. If index does not exists, add at the end of the list.
+     * 
+     * @param index of the position at the list
+     * @param element to be added
+     */
+    public void addAtPosition(int index, T element){
+        if(index == 0){
+            this.addAtStart(element);
+            return;
+        }
+        if(this.get(index) == null || index == this.getSize()){
+            this.addAtEnd(element);
+            return;
+        }
+        Node<T> node = new Node<T>(element);
+        Node<T> current = this.getNode(index - 1);
+        current.getNext().setPrev(node);
+        node.setNext(current.getNext());
+        node.setPrev(current);
+        current.setNext(node);
+        this.setSize(this.size + 1);
+    }
+    
+    /**
      * Returns a element at position of the list by {@code index}. If the index does
      * not exist, returns null.
      * 
