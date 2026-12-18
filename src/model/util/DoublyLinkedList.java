@@ -307,6 +307,24 @@ public class DoublyLinkedList<T> implements Iterable<T> {
     }
 
     /**
+     * Reverts the elements on the list.
+     */
+    public void reverse(){
+        Node<T> nodeHead = this.getHead();
+        Node<T> nodeTail = this.getTail();
+        Node<T> current = nodeHead;
+        Node<T> aux = new Node<>(null);
+        this.setHead(nodeTail);
+        this.setTail(nodeHead);
+        while (current != null) {
+            aux = current.getNext();
+            current.setNext(current.getPrev());
+            current.setPrev(aux);
+            current = aux;
+        }
+    }
+
+    /**
      * Returns an {@code Object[]} of a doubly linked list.
      * 
      * @return {@code Object[]} of a doubly linked list.
