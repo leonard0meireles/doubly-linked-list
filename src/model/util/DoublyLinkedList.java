@@ -112,6 +112,25 @@ public class DoublyLinkedList<T> implements Iterable<T> {
     }
 
     /**
+     * Search an {@code element} on the list and return it {@code index}. If it does not exists, returns -1.
+     * 
+     * @param element on the list
+     * @return index if it was found, else {@code -1}
+     */
+    public int indexOf(T element){
+        Node<T> current = this.getHead();
+        int index = 0;
+        while (current != null) {
+            if(current.getValue().equals(element)){
+                return index;
+            }
+            current = current.getNext();
+            index++;
+        }
+        return -1;
+    }
+
+    /**
      * Returns {@code true} if list contains no element.
      * 
      * @return {@code true} if list contains no element

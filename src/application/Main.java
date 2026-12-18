@@ -38,7 +38,7 @@ public class Main {
 
         // Add at position
         //20 <-> 9 <-> 23 <-> 86 <-> -2 <-> 16
-        doublyLinkedList.addAtPosition(2, 23);
+        /*doublyLinkedList.addAtPosition(2, 23);
         System.out.println(Arrays.toString(doublyLinkedList.toArray()));
 
         doublyLinkedList.addAtPosition(5, 100);
@@ -48,6 +48,14 @@ public class Main {
         System.out.println(Arrays.toString(doublyLinkedList.toArray()));
 
         doublyLinkedList.addAtPosition(0, 50);
-        System.out.println(Arrays.toString(doublyLinkedList.toArray()));
+        System.out.println(Arrays.toString(doublyLinkedList.toArray()));*/
+
+        // Index of
+        //20 <-> 9 <-> 86 <-> -2 <-> 16
+        System.out.println("\nIndex of element 9: " + doublyLinkedList.indexOf(9));
+
+        System.out.println("\nIndex of element 23: " + doublyLinkedList.indexOf(23));
+    
+        System.out.println("\nIndex of element 16: " + doublyLinkedList.indexOf(16));
     }
 }
