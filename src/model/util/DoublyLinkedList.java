@@ -107,6 +107,27 @@ public class DoublyLinkedList<T> implements Iterable<T> {
     } 
 
     /**
+     * Removes the {@code tail} of the list, otherwise, the {@code last} element and returns its value. If the list is empty, will throw NoSuchElementException 
+     * 
+     * @return value of the tail removed
+     * @throws NoSuchElementException if the list is empty
+     */
+    public T removeTail(){
+        if(this.getSize() == 0){
+            throw new NoSuchElementException("The list is empty");
+        }
+        Node<T> node = this.getTail();
+        this.setTail(this.getTail().getPrev());
+        if(this.getTail() == null){
+            this.setHead(null);
+        }else{
+            this.getTail().setNext(null);
+        }
+        this.setSize(this.size - 1);
+        return node.getValue();
+    }
+
+    /**
      * Returns a element at position of the list by {@code index}. If the index does
      * not exist, returns null.
      * 

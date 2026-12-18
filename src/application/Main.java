@@ -71,7 +71,7 @@ public class Main {
 
         //Remove head
         //20 <-> 9 <-> 86 <-> -2 <-> 16
-        System.out.println(doublyLinkedList.removeHead());
+        /*System.out.println(doublyLinkedList.removeHead());
         System.out.println(Arrays.toString(doublyLinkedList.toArray()) + " List size: " + doublyLinkedList.getSize());
 
         System.out.println(doublyLinkedList.removeHead());
@@ -84,10 +84,30 @@ public class Main {
         System.out.println(Arrays.toString(doublyLinkedList.toArray()) + " List size: " + doublyLinkedList.getSize());
         
         System.out.println(doublyLinkedList.removeHead());
-        System.out.println(Arrays.toString(doublyLinkedList.toArray()) + " List size: " + doublyLinkedList.getSize());
+        System.out.println(Arrays.toString(doublyLinkedList.toArray()) + " List size: " + doublyLinkedList.getSize());*/
         
         //Expected to throw exception
-        System.out.println(doublyLinkedList.removeHead());
+        //System.out.println(doublyLinkedList.removeHead());
         
+        //Remove tail
+        //20 <-> 9 <-> 86 <-> -2 <-> 16        
+        System.out.println(doublyLinkedList.removeTail());
+        System.out.println(Arrays.toString(doublyLinkedList.toArray()) + " List size: " + doublyLinkedList.getSize());
+
+        System.out.println(doublyLinkedList.removeTail());
+        System.out.println(Arrays.toString(doublyLinkedList.toArray()) + " List size: " + doublyLinkedList.getSize());
+
+        System.out.println(doublyLinkedList.removeTail());
+        System.out.println(Arrays.toString(doublyLinkedList.toArray()) + " List size: " + doublyLinkedList.getSize());
+        
+        System.out.println(doublyLinkedList.removeTail());
+        System.out.println(Arrays.toString(doublyLinkedList.toArray()) + " List size: " + doublyLinkedList.getSize());
+        
+        System.out.println(doublyLinkedList.removeTail());
+        System.out.println(Arrays.toString(doublyLinkedList.toArray()) + " List size: " + doublyLinkedList.getSize());
+
+        //Expected to throw exception
+        System.out.println(doublyLinkedList.removeHead());
+
     }
 }
