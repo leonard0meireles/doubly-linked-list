@@ -1,5 +1,6 @@
 package application;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 
 import model.util.DoublyLinkedList;
@@ -59,13 +60,34 @@ public class Main {
         System.out.println("\nIndex of element 16: " + doublyLinkedList.indexOf(16));*/
 
         //Contains 20 <-> 9 <-> 86 <-> -2 <-> 16
-        System.out.println("\nDoes it contains 20? "+ doublyLinkedList.contains(20));
+        /*System.out.println("\nDoes it contains 20? "+ doublyLinkedList.contains(20));
 
         System.out.println("\nDoes it contains -2? "+ doublyLinkedList.contains(-2));
 
         System.out.println("\nDoes it contains 505? "+ doublyLinkedList.contains(505));
 
         doublyLinkedList.addAtEnd(-1);
-        System.out.println("\nDoes it contains -1? "+ doublyLinkedList.contains(-1));
+        System.out.println("\nDoes it contains -1? "+ doublyLinkedList.contains(-1));*/
+
+        //Remove head
+        //20 <-> 9 <-> 86 <-> -2 <-> 16
+        System.out.println(doublyLinkedList.removeHead());
+        System.out.println(Arrays.toString(doublyLinkedList.toArray()) + " List size: " + doublyLinkedList.getSize());
+
+        System.out.println(doublyLinkedList.removeHead());
+        System.out.println(Arrays.toString(doublyLinkedList.toArray()) + " List size: " + doublyLinkedList.getSize());
+
+        System.out.println(doublyLinkedList.removeHead());
+        System.out.println(Arrays.toString(doublyLinkedList.toArray()) + " List size: " + doublyLinkedList.getSize());
+        
+        System.out.println(doublyLinkedList.removeHead());
+        System.out.println(Arrays.toString(doublyLinkedList.toArray()) + " List size: " + doublyLinkedList.getSize());
+        
+        System.out.println(doublyLinkedList.removeHead());
+        System.out.println(Arrays.toString(doublyLinkedList.toArray()) + " List size: " + doublyLinkedList.getSize());
+        
+        //Expected to throw exception
+        System.out.println(doublyLinkedList.removeHead());
+        
     }
 }
