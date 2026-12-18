@@ -52,10 +52,20 @@ public class Main {
 
         // Index of
         //20 <-> 9 <-> 86 <-> -2 <-> 16
-        System.out.println("\nIndex of element 9: " + doublyLinkedList.indexOf(9));
+        /*System.out.println("\nIndex of element 9: " + doublyLinkedList.indexOf(9));
 
         System.out.println("\nIndex of element 23: " + doublyLinkedList.indexOf(23));
     
-        System.out.println("\nIndex of element 16: " + doublyLinkedList.indexOf(16));
+        System.out.println("\nIndex of element 16: " + doublyLinkedList.indexOf(16));*/
+
+        //Contains 20 <-> 9 <-> 86 <-> -2 <-> 16
+        System.out.println("\nDoes it contains 20? "+ doublyLinkedList.contains(20));
+
+        System.out.println("\nDoes it contains -2? "+ doublyLinkedList.contains(-2));
+
+        System.out.println("\nDoes it contains 505? "+ doublyLinkedList.contains(505));
+
+        doublyLinkedList.addAtEnd(-1);
+        System.out.println("\nDoes it contains -1? "+ doublyLinkedList.contains(-1));
     }
 }

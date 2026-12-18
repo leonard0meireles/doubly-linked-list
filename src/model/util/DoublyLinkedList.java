@@ -131,6 +131,17 @@ public class DoublyLinkedList<T> implements Iterable<T> {
     }
 
     /**
+     * Return {@code true} if the element does exists in the list, else will return {@code false}.
+     * 
+     * @param element to be searched on the list
+     * @return {@code true} if the element does exists in the list, else {@code false} 
+     */
+    public boolean contains(T element){
+        int indexElement = this.indexOf(element);
+        return (indexElement != -1);
+    }
+
+    /**
      * Returns {@code true} if list contains no element.
      * 
      * @return {@code true} if list contains no element
