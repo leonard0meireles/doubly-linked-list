@@ -2,6 +2,7 @@ package model.util;
 
 import java.util.Iterator;
 import java.util.NoSuchElementException;
+import java.util.Objects;
 
 /**
  * Doubly Linked List implemented by the author to study and understand Data
@@ -142,7 +143,7 @@ public class DoublyLinkedList<T> implements Iterable<T> {
         Node<T> current = this.getHead();
         int index = 0;
         while (current != null) {
-            if(current.getValue().equals(element)){
+            if(Objects.equals(current.getValue(), element)){
                 return index;
             }
             current = current.getNext();
@@ -274,7 +275,7 @@ public class DoublyLinkedList<T> implements Iterable<T> {
      * 
      * @author Leonardo
      */
-    private class Node<T> {
+    private static class Node<T> {
         private Node<T> prev;
         private T value;
         private Node<T> next;
