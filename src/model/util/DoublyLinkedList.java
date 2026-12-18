@@ -8,6 +8,7 @@ import java.util.Objects;
  * Doubly Linked List implemented by the author to study and understand Data
  * Structures.
  * 
+ * @param <T> the type of the elements
  * @author Leonardo
  * @since 12-16-2026
  */
@@ -25,7 +26,7 @@ public class DoublyLinkedList<T> implements Iterable<T> {
     /**
      * Adds a new {@code element} at the end of the list.
      * 
-     * @param element to be add at end of the list
+     * @param element to be added at end of the list
      */
     public void addAtEnd(T element) {
         Node<T> node = new Node<T>(element);
@@ -44,7 +45,7 @@ public class DoublyLinkedList<T> implements Iterable<T> {
     /**
      * Adds a new {@code element} at start of the list.
      * 
-     * @param element to be add at start of the list
+     * @param element to be added at start of the list
      */
     public void addAtStart(T element) {
         Node<T> node = new Node<T>(element);
@@ -85,7 +86,7 @@ public class DoublyLinkedList<T> implements Iterable<T> {
     }
 
     /**
-     * Removes the {@code head} of the list, otherwise, the {@code first} element and returns it values. If the list is empty, will throw NoSuchElementException 
+     * Removes the {@code head} of the list, otherwise, the {@code first} element and returns its value. If the list is empty, will throw NoSuchElementException 
      * 
      * @return value of the head removed
      * @throws NoSuchElementException if the list is empty
@@ -134,7 +135,7 @@ public class DoublyLinkedList<T> implements Iterable<T> {
     }
 
     /**
-     * Search an {@code element} on the list and return it {@code index}. If it does not exists, returns -1.
+     * Search an {@code element} on the list and return its {@code index}. If it does not exists, returns -1.
      * 
      * @param element on the list
      * @return index if it was found, else {@code -1}
@@ -153,10 +154,10 @@ public class DoublyLinkedList<T> implements Iterable<T> {
     }
 
     /**
-     * Return {@code true} if the element does exists in the list, else will return {@code false}.
+     * Return {@code true} if the element exists in the list, else will return {@code false}.
      * 
      * @param element to be searched on the list
-     * @return {@code true} if the element does exists in the list, else {@code false} 
+     * @return {@code true} if the element exists in the list, else {@code false} 
      */
     public boolean contains(T element){
         int indexElement = this.indexOf(element);
@@ -218,9 +219,9 @@ public class DoublyLinkedList<T> implements Iterable<T> {
     }
 
     /**
-     * Set new reference fo {@code tail} of the list.
+     * Set new reference for {@code tail} of the list.
      * 
-     * @param tail the new reference fo tail
+     * @param tail the new reference for tail
      */
     private void setTail(Node<T> tail) {
         this.tail = tail;
@@ -273,6 +274,7 @@ public class DoublyLinkedList<T> implements Iterable<T> {
      * Private class node responsible to handle the data and two references: next
      * node and previous node.
      * 
+     * @param <T> the type of the elements
      * @author Leonardo
      */
     private static class Node<T> {
@@ -316,7 +318,7 @@ public class DoublyLinkedList<T> implements Iterable<T> {
         /**
          * Set new reference of {@code previous} node.
          * 
-         * @param previous the new reference to previous node
+         * @param prev the new reference to previous node
          */
         private void setPrev(Node<T> prev) {
             this.prev = prev;
