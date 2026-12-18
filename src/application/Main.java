@@ -110,7 +110,7 @@ public class Main {
 
         //Remove at position
         //20 <-> 9 <-> 86 <-> -2 <-> 16
-        System.out.println(Arrays.toString(doublyLinkedList.toArray()) + " List size: " + doublyLinkedList.getSize());
+        /*System.out.println(Arrays.toString(doublyLinkedList.toArray()) + " List size: " + doublyLinkedList.getSize());
         System.out.println(doublyLinkedList.removeAtPosition((int) doublyLinkedList.getSize()/2)  + "\n");
 
         System.out.println(Arrays.toString(doublyLinkedList.toArray()) + " List size: " + doublyLinkedList.getSize());
@@ -126,7 +126,29 @@ public class Main {
         System.out.println(doublyLinkedList.removeAtPosition((int) doublyLinkedList.getSize()/2)  + "\n");
 
         System.out.println(Arrays.toString(doublyLinkedList.toArray()) + " List size: " + doublyLinkedList.getSize());
-        System.out.println(doublyLinkedList.removeAtPosition((int) doublyLinkedList.getSize()/2)  + "\n");
+        System.out.println(doublyLinkedList.removeAtPosition((int) doublyLinkedList.getSize()/2)  + "\n");*/
 
+        //Remove 
+        //20 <-> 9 <-> 86 <-> -2 <-> 16
+        System.out.println(Arrays.toString(doublyLinkedList.toArray()) + " List size: " + doublyLinkedList.getSize());
+        System.out.println(String.format("Removed element %d : %b", -2, doublyLinkedList.remove(-2)));
+
+        System.out.println("\n" + Arrays.toString( doublyLinkedList.toArray()) + " List size: " + doublyLinkedList.getSize());
+        System.out.println(String.format("Removed element %d : %b", 9, doublyLinkedList.remove(9)));
+
+        System.out.println("\n" + Arrays.toString(doublyLinkedList.toArray()) + " List size: " + doublyLinkedList.getSize());
+        System.out.println(String.format("Removed element %d : %b", 100, doublyLinkedList.remove(100)));
+
+        System.out.println("\n" + Arrays.toString(doublyLinkedList.toArray()) + " List size: " + doublyLinkedList.getSize());
+        System.out.println(String.format("Removed element %d : %b", 86, doublyLinkedList.remove(86)));
+
+        System.out.println("\n" + Arrays.toString(doublyLinkedList.toArray()) + " List size: " + doublyLinkedList.getSize());
+        System.out.println(String.format("Removed element %d : %b", 16, doublyLinkedList.remove(16)));
+
+        System.out.println("\n" + Arrays.toString(doublyLinkedList.toArray()) + " List size: " + doublyLinkedList.getSize());
+        System.out.println(String.format("Removed element %d : %b", 20, doublyLinkedList.remove(20)));
+
+        System.out.println("\n" + Arrays.toString(doublyLinkedList.toArray()) + " List size: " + doublyLinkedList.getSize());
+        System.out.println(String.format("Removed element %d : %b", 16, doublyLinkedList.remove(16)));
     }
 }

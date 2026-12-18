@@ -142,10 +142,10 @@ public class DoublyLinkedList<T> implements Iterable<T> {
         if (this.isEmpty() || this.get(index) == null) {
             return null;
         }
-        if(index == 0){
+        if (index == 0) {
             return this.removeHead();
         }
-        if(index == this.getSize() - 1){
+        if (index == this.getSize() - 1) {
             return this.removeTail();
         }
         Node<T> current = this.getNode(index);
@@ -153,6 +153,25 @@ public class DoublyLinkedList<T> implements Iterable<T> {
         current.getNext().setPrev(current.getPrev());
         this.setSize(this.size - 1);
         return current.getValue();
+    }
+
+    /**
+     * Removes the first occurrence of the {@code element} on the list. Returns
+     * {@code true} if the contains the element, else returns {@code false}.
+     * 
+     * @param element on the list
+     * @return {@code true} if the contains the element, else returns {@code false}
+     */
+    public boolean remove(T element) {
+        if (this.isEmpty()){
+            return false;
+        }
+        int index = this.indexOf(element);
+        if (index != -1){
+            this.removeAtPosition(index);
+            return true;
+        }
+        return false;
     }
 
     /**
