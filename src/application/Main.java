@@ -1,6 +1,5 @@
 package application;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 
 import model.util.DoublyLinkedList;
@@ -17,7 +16,7 @@ public class Main {
         doublyLinkedList.addAtEnd(16);
         // 20 <-> 9 <-> 86 <-> -2 <-> 16 <-> 23
         //doublyLinkedList.addAtEnd(23);
-        System.out.println(Arrays.toString(doublyLinkedList.toArray()));
+        //System.out.println(Arrays.toString(doublyLinkedList.toArray()));
         
         /*System.out.println("Is the list empty? " + doublyLinkedList.isEmpty());
         System.out.println("List size: " + doublyLinkedList.getSize());
@@ -91,7 +90,7 @@ public class Main {
         
         //Remove tail
         //20 <-> 9 <-> 86 <-> -2 <-> 16        
-        System.out.println(doublyLinkedList.removeTail());
+        /*System.out.println(doublyLinkedList.removeTail());
         System.out.println(Arrays.toString(doublyLinkedList.toArray()) + " List size: " + doublyLinkedList.getSize());
 
         System.out.println(doublyLinkedList.removeTail());
@@ -104,10 +103,30 @@ public class Main {
         System.out.println(Arrays.toString(doublyLinkedList.toArray()) + " List size: " + doublyLinkedList.getSize());
         
         System.out.println(doublyLinkedList.removeTail());
-        System.out.println(Arrays.toString(doublyLinkedList.toArray()) + " List size: " + doublyLinkedList.getSize());
+        System.out.println(Arrays.toString(doublyLinkedList.toArray()) + " List size: " + doublyLinkedList.getSize());*/
 
         //Expected to throw exception
-        System.out.println(doublyLinkedList.removeHead());
+        //System.out.println(doublyLinkedList.removeHead());
+
+        //Remove at position
+        //20 <-> 9 <-> 86 <-> -2 <-> 16
+        System.out.println(Arrays.toString(doublyLinkedList.toArray()) + " List size: " + doublyLinkedList.getSize());
+        System.out.println(doublyLinkedList.removeAtPosition((int) doublyLinkedList.getSize()/2)  + "\n");
+
+        System.out.println(Arrays.toString(doublyLinkedList.toArray()) + " List size: " + doublyLinkedList.getSize());
+        System.out.println(doublyLinkedList.removeAtPosition((int) doublyLinkedList.getSize()/2));
+
+        System.out.println(Arrays.toString(doublyLinkedList.toArray()) + " List size: " + doublyLinkedList.getSize());
+        System.out.println(doublyLinkedList.removeAtPosition((int) doublyLinkedList.getSize()/2)  + "\n");
+        
+        System.out.println(Arrays.toString(doublyLinkedList.toArray()) + " List size: " + doublyLinkedList.getSize());
+        System.out.println(doublyLinkedList.removeAtPosition((int) doublyLinkedList.getSize()/2)  + "\n");
+
+        System.out.println(Arrays.toString(doublyLinkedList.toArray()) + " List size: " + doublyLinkedList.getSize());
+        System.out.println(doublyLinkedList.removeAtPosition((int) doublyLinkedList.getSize()/2)  + "\n");
+
+        System.out.println(Arrays.toString(doublyLinkedList.toArray()) + " List size: " + doublyLinkedList.getSize());
+        System.out.println(doublyLinkedList.removeAtPosition((int) doublyLinkedList.getSize()/2)  + "\n");
 
     }
 }

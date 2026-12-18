@@ -62,17 +62,18 @@ public class DoublyLinkedList<T> implements Iterable<T> {
     }
 
     /**
-     * Adds a {@code element} at {@code index} position on the list. If index does not exists, add at the end of the list.
+     * Adds a {@code element} at {@code index} position on the list. If index does
+     * not exists, add at the end of the list.
      * 
-     * @param index of the position at the list
+     * @param index   of the position at the list
      * @param element to be added
      */
-    public void addAtPosition(int index, T element){
-        if(index == 0){
+    public void addAtPosition(int index, T element) {
+        if (index == 0) {
             this.addAtStart(element);
             return;
         }
-        if(this.get(index) == null || index == this.getSize()){
+        if (this.get(index) == null || index == this.getSize()) {
             this.addAtEnd(element);
             return;
         }
@@ -86,45 +87,72 @@ public class DoublyLinkedList<T> implements Iterable<T> {
     }
 
     /**
-     * Removes the {@code head} of the list, otherwise, the {@code first} element and returns its value. If the list is empty, will throw NoSuchElementException 
+     * Removes the {@code head} of the list, otherwise, the {@code first} element
+     * and returns its value. If the list is empty, will throw
+     * NoSuchElementException
      * 
      * @return value of the head removed
      * @throws NoSuchElementException if the list is empty
      */
-    public T removeHead(){
-        if(this.getSize() == 0){
+    public T removeHead() {
+        if (this.isEmpty()) {
             throw new NoSuchElementException("The list is empty");
         }
         Node<T> node = this.getHead();
         this.setHead(this.getHead().getNext());
-        if(this.getHead() == null){
+        if (this.getHead() == null) {
             this.setTail(null);
-        }else{
+        } else {
             this.getHead().setPrev(null);
         }
         this.setSize(this.size - 1);
         return node.getValue();
-    } 
+    }
 
     /**
-     * Removes the {@code tail} of the list, otherwise, the {@code last} element and returns its value. If the list is empty, will throw NoSuchElementException 
+     * Removes the {@code tail} of the list, otherwise, the {@code last} element and
+     * returns its value. If the list is empty, will throw NoSuchElementException
      * 
      * @return value of the tail removed
      * @throws NoSuchElementException if the list is empty
      */
-    public T removeTail(){
-        if(this.getSize() == 0){
+    public T removeTail() {
+        if (this.isEmpty()) {
             throw new NoSuchElementException("The list is empty");
         }
         Node<T> node = this.getTail();
         this.setTail(this.getTail().getPrev());
-        if(this.getTail() == null){
+        if (this.getTail() == null) {
             this.setHead(null);
-        }else{
+        } else {
             this.getTail().setNext(null);
         }
         this.setSize(this.size - 1);
         return node.getValue();
+    }
+
+    /**
+     * Remove an element at position {@code index} in the list and return its value.
+     * If the index does not exist, returns {@code null}.
+     * 
+     * @param index at the specified position on the list
+     * @return value of the element at {@code index}, else {@code null}
+     */
+    public T removeAtPosition(int index) {
+        if (this.isEmpty() || this.get(index) == null) {
+            return null;
+        }
+        if(index == 0){
+            return this.removeHead();
+        }
+        if(index == this.getSize() - 1){
+            return this.removeTail();
+        }
+        Node<T> current = this.getNode(index);
+        current.getPrev().setNext(current.getNext());
+        current.getNext().setPrev(current.getPrev());
+        this.setSize(this.size - 1);
+        return current.getValue();
     }
 
     /**
@@ -156,16 +184,17 @@ public class DoublyLinkedList<T> implements Iterable<T> {
     }
 
     /**
-     * Search an {@code element} on the list and return its {@code index}. If it does not exists, returns -1.
+     * Search an {@code element} on the list and return its {@code index}. If it
+     * does not exists, returns -1.
      * 
      * @param element on the list
      * @return index if it was found, else {@code -1}
      */
-    public int indexOf(T element){
+    public int indexOf(T element) {
         Node<T> current = this.getHead();
         int index = 0;
         while (current != null) {
-            if(Objects.equals(current.getValue(), element)){
+            if (Objects.equals(current.getValue(), element)) {
                 return index;
             }
             current = current.getNext();
@@ -175,12 +204,13 @@ public class DoublyLinkedList<T> implements Iterable<T> {
     }
 
     /**
-     * Return {@code true} if the element exists in the list, else will return {@code false}.
+     * Return {@code true} if the element exists in the list, else will return
+     * {@code false}.
      * 
      * @param element to be searched on the list
-     * @return {@code true} if the element exists in the list, else {@code false} 
+     * @return {@code true} if the element exists in the list, else {@code false}
      */
-    public boolean contains(T element){
+    public boolean contains(T element) {
         int indexElement = this.indexOf(element);
         return (indexElement != -1);
     }
