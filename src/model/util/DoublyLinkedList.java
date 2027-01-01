@@ -157,7 +157,7 @@ public class DoublyLinkedList<T> implements Iterable<T> {
 
     /**
      * Removes the first occurrence of the {@code element} on the list. Returns
-     * {@code true} if the contains the element, else returns {@code false}.
+     * {@code true} if the list contains the element, else returns {@code false}.
      * 
      * @param element on the list
      * @return {@code true} if the contains the element, else returns {@code false}
@@ -308,7 +308,7 @@ public class DoublyLinkedList<T> implements Iterable<T> {
     }
 
     /**
-     * Reverts the elements on the list.
+     * Reverses the elements on the list.
      */
     public void reverse() {
         Node<T> nodeHead = this.getHead();
@@ -418,7 +418,7 @@ public class DoublyLinkedList<T> implements Iterable<T> {
          * 
          * @param value the new value to node
          */
-        public void setValue(T value) {
+        private void setValue(T value) {
             this.value = value;
         }
 
