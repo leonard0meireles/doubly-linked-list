@@ -65,7 +65,7 @@ public class DoublyLinkedList<T> implements Iterable<T> {
      * Adds a {@code element} at {@code index} position on the list. If index does
      * not exists, add at the end of the list.
      * 
-     * @param index   of the position at the list
+     * @param index   of the position at the list, invalid index adds at the end
      * @param element to be added
      */
     public void addAtPosition(int index, T element) {
@@ -73,7 +73,7 @@ public class DoublyLinkedList<T> implements Iterable<T> {
             this.addAtStart(element);
             return;
         }
-        if (this.get(index) == null || index == this.getSize()) {
+        if (index < 0 || index >= this.getSize()) {
             this.addAtEnd(element);
             return;
         }
@@ -139,7 +139,7 @@ public class DoublyLinkedList<T> implements Iterable<T> {
      * @return value of the element at {@code index}, else {@code null}
      */
     public T removeAtPosition(int index) {
-        if (this.isEmpty() || this.get(index) == null) {
+        if (index < 0 || index >= this.getSize()) {
             return null;
         }
         if (index == 0) {
@@ -163,11 +163,11 @@ public class DoublyLinkedList<T> implements Iterable<T> {
      * @return {@code true} if the contains the element, else returns {@code false}
      */
     public boolean remove(T element) {
-        if (this.isEmpty()){
+        if (this.isEmpty()) {
             return false;
         }
         int index = this.indexOf(element);
-        if (index != -1){
+        if (index != -1) {
             this.removeAtPosition(index);
             return true;
         }
@@ -175,11 +175,12 @@ public class DoublyLinkedList<T> implements Iterable<T> {
     }
 
     /**
-     * Returns a element at position of the list by {@code index}. If the index does
-     * not exist, returns null.
+     * Returns the element at the given {@code index}. Returns {@code null} if the
+     * index is out of range, and also when the stored element is {@code null}.
      * 
      * @param index position of the element
-     * @return element at position of the list, else null
+     * @return the element at position of the list, {@code null} for an invalid index or
+     *         when the stored element is {@code null}
      */
     public T get(int index) {
         Node<T> current = this.getNode(index);
@@ -190,7 +191,7 @@ public class DoublyLinkedList<T> implements Iterable<T> {
     }
 
     private Node<T> getNode(int index) {
-        if (index < 0 || index > this.getSize()) {
+        if (index < 0 || index >= this.getSize()) {
             return null;
         }
         Node<T> current = this.getHead();
@@ -309,7 +310,7 @@ public class DoublyLinkedList<T> implements Iterable<T> {
     /**
      * Reverts the elements on the list.
      */
-    public void reverse(){
+    public void reverse() {
         Node<T> nodeHead = this.getHead();
         Node<T> nodeTail = this.getTail();
         Node<T> current = nodeHead;
