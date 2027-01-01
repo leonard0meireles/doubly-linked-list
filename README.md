@@ -1,7 +1,7 @@
 # doubly-linked-list
 Implementação da Lista duplamente encadeada do zero como prática de estrutura de dados na linguagem Java
 
-# Modelo de domínio
+# Diagrama de Classes
 ![diagrama de classes](assets/Diagrama%20UML%20DoublyLinkedList.png)
 
 # Tecnologias
